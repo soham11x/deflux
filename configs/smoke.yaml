@@ -1,0 +1,58 @@
+﻿data:
+  name: brackets
+  seq_len: 8
+  n_samples: 128
+  seed: 0
+  val_frac: 0.1
+
+representation:
+  kind: onehot
+  dim: 16
+  learnable: true
+  normalize: true
+  scale: 1.0
+  collapse_weight: 0.0
+
+model:
+  d_model: 32
+  n_layers: 1
+  n_heads: 2
+  d_ff: 64
+  dropout: 0.0
+  max_len: 16
+  head: logits
+  causal: false
+
+train:
+  batch_size: 16
+  steps: 10
+  lr: 0.001
+  weight_decay: 0.01
+  warmup: 2
+  grad_clip: 1.0
+  self_cond_prob: 0.5
+  prompt_prob: 0.5
+  max_prompt_frac: 0.5
+  time_sampling: cliff
+  loss: ce
+  sigma: 1.0
+  ema_decay: 0.0
+  log_every: 5
+  eval_every: 5
+  checkpoint_every: 5
+  out_dir: runs/smoke
+  device: cpu
+  seed: 0
+
+sample:
+  steps: 2
+  self_cond: warm
+  cold_start_loops: 1
+  guidance: none
+  guidance_weight: 1.0
+  order: sync
+  block_size: 2
+  sigma: 1.0
+  schedule: cliff
+  num_samples: 4
+  temperature: 1.0

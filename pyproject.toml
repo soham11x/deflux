@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deflux"
+version = "0.1.0"
+description = "A reference implementation of continuous diffusion/flow language models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.0",
+  "numpy>=1.24",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+eval = ["matplotlib>=3.7"]
+hf = ["transformers>=4.40"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+deflux = "deflux.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["deflux*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
