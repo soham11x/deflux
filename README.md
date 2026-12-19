@@ -28,6 +28,16 @@ parameter pretraining run.
 | Open problems: prompting | `deflux/train.py`, `deflux/sampling.py` | Random clean-prefix training and prompt-conditioned sampling |
 | Open problems: block/representation trade-off | `configs/`, `scripts/run_ablations.py` | Swappable representation, block order and length configs |
 
+## Documentation
+
+Detailed documentation lives in [`docs/`](docs/README.md):
+
+- [Specification](docs/spec.md): the design recipe and behavioral contract.
+- [Implementation](docs/implementation.md): how the spec maps onto the code.
+- [Files](docs/files.md): project layout, configs, tests, and artifacts.
+- [Limitations and results](docs/limitations-and-results.md): measured toy-scale
+  results, the bracket-validity caveat, and scope limits.
+
 ---
 
 ## Quickstart
@@ -322,6 +332,9 @@ they are demonstrations of the design stack rather than strong generators:
   on a tiny built-in paragraph. Samples are naturally rough at this scale; set
   `data.path` to a UTF-8 text file such as TinyShakespeare for a real
   character-level run.
+
+See [`docs/limitations-and-results.md`](docs/limitations-and-results.md) for
+the measured results and a fuller discussion of these limitations.
 
 ## What is intentionally not in v1
 

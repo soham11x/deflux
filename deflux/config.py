@@ -71,8 +71,6 @@ class TrainConfig:
     out_dir: str = "runs/toy"
     device: str = "auto"
     seed: int = 0
-    grad_accum: int = 1
-    compile: bool = False
 
 
 @dataclass
